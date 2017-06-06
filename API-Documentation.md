@@ -3,7 +3,7 @@ API calls for classroom and lab displays have the same endpoint. Always include 
 ```json
 {
     "uuid": "string",
-    "room_id": int
+    "room_id": "int"
 }
 ```
 
@@ -19,25 +19,25 @@ TEST: `https://[unknown]`
 
 
 
-## API Call Template - `/path/to/resource`
+## API Call Template
+
+**Path:** `/path/to/resource`
 
 **Function:** `[still working on what this should be]`
 
 **Frequency:** iPad should call this every ### ####
 
 **Request:**
-```json
-{
-    "name": "value_type"
-}
-```
+
+Key Name | Type | Example | Notes
+--- | --- | --- | ---
+name | type | ?
 
 **Response:**
-```json
-{
-    "name": "value_type"
-}
-```
+
+Key Name | Type | Example | Notes
+--- | --- | --- | ---
+name | type | ?
 
 **Other Details:**
 
@@ -49,7 +49,9 @@ In this api, include:
 
 
 
-## Ping - `/ping`
+## Ping
+
+**Path:** `/ping`
 
 **Function:** `[still working on what this should be]`
 
@@ -59,34 +61,38 @@ In this api, include:
 
 Review CollabPad iOS code for `ping_status` object, match how it formats the fields returned.
 
+Key Name | Type | Example | Notes
+--- | --- | --- | ---
+ping_status | json | See sample data below | Data comes from iPad
+
+Sample `ping_status`
+
 ```json
 {
-    "ping_status": {
-        "locuspad_version": "string",
-        "system_version": "float as string",
-        "battery_state": "string",
-        "system_name": "iOS",
-        "battery_level": "float as string",
-        "model": "string",
-        "collabpad_bundle": "int as string",
-        "IP": "string"
-    }
+  "locuspad_version": "string",
+  "system_version": "float as string",
+  "battery_state": "string",
+  "system_name": "iOS",
+  "battery_level": "float as string",
+  "model": "string",
+  "collabpad_bundle": "int as string",
+  "IP": "string"
 }
 ```
+
 
 **Response:**
 
-Include status from the DPS emergency feed
-
-```json
-{
-    "emergency_status": "int"
-}
-```
+Key Name | Type | Example | Notes
+--- | --- | --- | ---
+emergency_status | int | 1 | status from the DPS emergency feed
 
 
 
-## Report a problem - `/room/report_problem/room_id`
+
+## Report a problem
+
+**Path:** `/room/report_problem/room_id`
 
 **Function:** `[still working on what this should be]`
 
@@ -94,21 +100,18 @@ Include status from the DPS emergency feed
 
 **Request:**
 
-```json
-{
-  "uniqname": "string",
-  "description": "string"
-  "priority_status": "int"
-}
-```
+Key Name | Type | Example | Notes
+--- | --- | --- | ---
+uniqname | string | jparisea |
+description | string | The door to the room is broken |
+priority_status | string | low/high/urgent |
 
 **Response:**
 
-```json
-{
-  "received": bool    // True if message was successfully processed
-}
-```
+Key Name | Type | Example | Notes
+--- | --- | --- | ---
+received | bool | true | will be true if it was successfully processed
+
 
 **Other Details:**
 
@@ -119,7 +122,9 @@ On page for problem report button, include emergency phone number contacts
 
 
 
-## Data for a specific lab - `/room/details/room_id`
+## Data for a specific lab
+
+**Path:** `/room/details/room_id`
 
 **Function:** `[still working on what this should be]`
 
@@ -127,32 +132,34 @@ On page for problem report button, include emergency phone number contacts
 
 **Request:**
 
-```json
-{
-}
-```
+Should include the two standard fields
 
 **Response:**
 
+Key Name | Type | Example | Notes
+--- | --- | --- | ---
+room_name | string| 1500 EECS | Source: Room ID → Room name map
+room_type | string | classroom | Possible values: lab, classroom, conference room
+room_status | bool or int | ? | Whether or not a room is available?
+seats_in_use | int | 22 | Lab only
+total_seats | int | 150 | Lab only
+logo_url | string | http://google.com/image.jpg | URL to a logo that would be displayed somewhere on the screen
+events | object | { "events_today": [], "events_tomorrow" : [] } | Contains two arrays, example below. For classrooms, source data will be from ITS, for labs Google Calendar
+
+Events object example:
+
 ```json
 {
-  "room_name": string,    // Source: Room ID → Room name map
-  "room_type": "string - Possible values: lab, classroom, conference room"
-  "room_status": bool or int  // Source: Labwatch data source
-  "seats_in_use": int,    // Source: " "
-  "total_seats": int,   // Source: " "
-  "events": {     // Source: Google Calendar
+  "events": {
     "events_today": [{
-      "event_name": string
-      "begin_time": datetime
-      "end_time": datetime
-      //Public/private indication? ("public": boolean)
+      "event_name": "string"
+      "begin_time": "datetime"
+      "end_time": "datetime"
     }],
     "events_tomorrow": [{
-      "event_name": string
-      "begin_time": datetime
-      "end_time": datetime
-      //Public/private indication? ("public": boolean)
+      "event_name": "string"
+      "begin_time": "datetime"
+      "end_time": "datetime"
     }]
   }
 }
@@ -160,7 +167,7 @@ On page for problem report button, include emergency phone number contacts
 
 **Other Details:**
 
-Possibly have a separate, more frequent call for just the "seats_in_use"?
+Possibly have a separate, frequently used call for just "seats_in_use"?
 
   * Open/closed
   * Today’s reservations (show as individual events)
@@ -177,59 +184,49 @@ Possibly have a separate, more frequent call for just the "seats_in_use"?
 
 **Request:**
 
-```json
-{
-    "type": "string, Possible values: lab, classroom, conference room"
-}
-```
+Key Name | Type | Example | Notes
+--- | --- | --- | ---
+type | string | lab | Possible values: lab, classroom, conference room
+
 
 **Response:**
 
-```json
+Key Name | Type | Example | Notes
+--- | --- | --- | ---
+rooms_data | array | see example data below |
+
+
+```
 {
-  ???UNKNOWN???
+  "rooms_data": [
+  {
+    "room_name": "string",    // Source: Room ID → Room name map
+    "seats_in_use": "int",    // Source: Labwatch data source
+    "total_seats": "int",   // Source: " "
+    "current_events": [   // Source: Google Cal (for next 4 hours)
+      "begin_time": "datetime",
+      "end_time": "datetime"
+    ],
+    "distance": "float"     //Source: Room-to-room distance lookup
+  }]
 }
 ```
 
 **Other Details:**
 
-If `type` is not specified in the request, default resuts to the type of room that is making the call
-
-Again, possibly make separate frequent calls for just the "seats_in_use" data
-
-
-
+  * Include proximity value relative to the requesting room
+  * Calendar info for next ?4 hours? (based on refresh frequency)
+  * App-based sorting mechanism
+  * Indicate when a lab might be closed in the next # of hours (or the next closing) (perhaps a timeline bar)
 
 
 
 
-Response:
-  {
-    "rooms_data": [
-      "room_name": string,    //Source: Room ID → Room name map
-**"seats_in_use": int,    //Source: Labwatch data source
-**"total_seats": int,   //Source: " "
-"current_events": [   //Source: Google Cal (for next 4 hours)
-  "begin_time": datetime
-  "end_time": datetime
-]
-"distance": float     //Source: Room-to-room distance lookup
-]
-"logo_source": string     //Source: ?
-  }
 
-  Include proximity value relative to the requesting room
-Room name
-# seats used
-# seats total
-Calendar info for next ?4 hours? (based on refresh frequency)
-Returns Logo URL
 
-Other Details:
-  Called every ?hours? ?30 minutes? ?5 minutes?
-  App-based sorting mechanism
-  Indicate when a lab might be closed in the next # of hours (or the next closing) (perhaps a timeline bar)
-Other info areas:
+
+
+# Other aread of the app
 
 Service status (twitter feed)
 
