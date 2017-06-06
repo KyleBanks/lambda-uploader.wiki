@@ -226,14 +226,13 @@ rooms_data | array | see example data below |
 
 
 
-# Other aread of the app
+# Other areas of the app
 
-Service status (twitter feed)
+## Service status (twitter feed)
+
+Should the app query Twitter directly? Or should the API make that call for it?
 
 Request (10-15 minutes):
-  {
-    …,
-  }
 
 Response:
   {
@@ -241,12 +240,10 @@ Response:
     "time_posted": datetime //Source: " "
   }
 
-Logo
-
-Why is weather listed?
+## Why is weather listed?
 
 
-Notes and ideas:
+## Notes and ideas:
 
 If we make the calls for "seats_total" and "seats_in_use" separate, we can use that call just for the labs, then the room data request-response could be used for all rooms.
 
