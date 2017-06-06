@@ -250,16 +250,23 @@ If we make the calls for "seats_total" and "seats_in_use" separate, we can use t
 I’m thinking we have something like:
 
 Current Usage
-Request (5 minutes):
+
+**Request (5 minutes):**
+
+```json
   {
     ...,
   }
+```
 
-Response:
+**Response:**
+
+```json
   {
     "lab_usage": [
-      "lab_name": string,
-      "seats_in_use": int,
-      "seats_total": int
+      "lab_name": "string",
+      "seats_in_use": "int",
+      "seats_total": "int"
     ]
   }
+```
