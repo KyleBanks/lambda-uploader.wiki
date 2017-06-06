@@ -263,10 +263,10 @@ Current Usage
 
 ```json
   {
-    "lab_usage": [
+    "lab_usage": [{
       "lab_name": "string",
       "seats_in_use": "int",
       "seats_total": "int"
-    ]
+    }]
   }
 ```
